@@ -53,7 +53,7 @@ npm run test:e2e                            # 独立数据库/端口，桌面与
 | `apps/courseware-api` | API、课程数据库、账号会话、检索、导入 Worker 与发布工具 |
 | `apps/courseware-skill` | 课程制作 skill、课程仓库标准、JSON Schema 与参考清单 |
 | `apps/courseware-demo` | 标准示范课程，验证新课程制作与门户接入流程 |
-| `courses/<slug>/` | 十门流体力学课程，各自维护课件、资源和课程清单 |
+| `courses/<slug>/` | 流体力学、数学与应用数学课程，各自维护课件、资源和课程清单 |
 
 当前本地已接入 `courseware-demo` 和 `numerical-methods`。数值计算方法课程位于 Codeup：
 
@@ -79,6 +79,14 @@ https://farfarfun-cn-hangzhou.devops.aliyuncs.com/codeup/interactive-courseware/
 | [多相流体力学](courses/multiphase-flow/web/index.html) | [气液流动何时适合均相近似](courses/multiphase-flow/lessons/theory/regimes-basics/web/index.html) |
 | [实验流体力学](courses/experimental-fluid-mechanics/web/index.html) | [给流量结果配上不确定度](courses/experimental-fluid-mechanics/lessons/theory/uncertainty-basics/web/index.html) |
 | [计算流体力学](courses/computational-fluid-dynamics/web/index.html) | [用网格加密检查计算误差](courses/computational-fluid-dynamics/lessons/theory/verification-basics/web/index.html) |
+
+## 数学与应用数学课程
+
+| 课程 | 综合应用 |
+| --- | --- |
+| [数学分析](courses/mathematical-analysis/web/index.html) | [从流率记录到带误差保证的总质量](courses/mathematical-analysis/lessons/theory/sampling-integral/web/index.html) |
+| [高等代数](courses/advanced-algebra/web/index.html) | [用谱分解预测三个站点的客流比例](courses/advanced-algebra/lessons/theory/station-mixing/web/index.html) |
+| [常微分方程](courses/ordinary-differential-equations/web/index.html) | [由双池示踪实验反推交换流量](courses/ordinary-differential-equations/lessons/theory/tracer-exchange/web/index.html) |
 
 ## 访问方式
 
