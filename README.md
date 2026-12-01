@@ -63,6 +63,23 @@ https://farfarfun-cn-hangzhou.devops.aliyuncs.com/codeup/interactive-courseware/
 
 十门流体力学课程的 GitHub 仓库位于 `interactive-courseware` 组织，仓库名与 `courses/` 下的目录名一致。门户按各课程登记的仓库地址和分支同步内容。
 
+## 流体力学课程
+
+十门课程均含一节导学和四节正式课。检出子模块后，可在浏览器打开各课程的 `web/index.html`。正式课可连续翻阅，末课提供综合练习和数值验收。
+
+| 课程 | 末课 |
+| --- | --- |
+| [流体力学基础](courses/fluid-mechanics/web/index.html) | [沿管线核对机械能](courses/fluid-mechanics/lessons/theory/energy-basics/web/index.html) |
+| [黏性流体力学](courses/viscous-fluid-mechanics/web/index.html) | [平均速度与脉动速度](courses/viscous-fluid-mechanics/lessons/theory/turbulence-basics/web/index.html) |
+| [理论流体力学](courses/theoretical-fluid-mechanics/web/index.html) | [一个涡管被拉长时会怎样](courses/theoretical-fluid-mechanics/lessons/theory/vorticity-basics/web/index.html) |
+| [可压缩流体力学](courses/compressible-flow/web/index.html) | [跨越正激波时哪些量守恒](courses/compressible-flow/lessons/theory/discontinuities-basics/web/index.html) |
+| [自由表面流动](courses/free-surface-flow/web/index.html) | [用动量守恒联系跃前和跃后水深](courses/free-surface-flow/lessons/theory/jumps-basics/web/index.html) |
+| [湍流力学](courses/turbulence/web/index.html) | [在能谱上识别不同尺度](courses/turbulence/lessons/theory/scales-basics/web/index.html) |
+| [流动稳定性](courses/hydrodynamic-stability/web/index.html) | [何时线性预测开始失效](courses/hydrodynamic-stability/lessons/theory/transition-basics/web/index.html) |
+| [多相流体力学](courses/multiphase-flow/web/index.html) | [气液流动何时适合均相近似](courses/multiphase-flow/lessons/theory/regimes-basics/web/index.html) |
+| [实验流体力学](courses/experimental-fluid-mechanics/web/index.html) | [给流量结果配上不确定度](courses/experimental-fluid-mechanics/lessons/theory/uncertainty-basics/web/index.html) |
+| [计算流体力学](courses/computational-fluid-dynamics/web/index.html) | [用网格加密检查计算误差](courses/computational-fluid-dynamics/lessons/theory/verification-basics/web/index.html) |
+
 ## 访问方式
 
 总网站展示课程列表，课程入口使用稳定路径：
