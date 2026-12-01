@@ -42,7 +42,7 @@ npm run test:e2e                            # 独立数据库/端口，桌面与
 
 已采用 Vue 3 + TypeScript + Vite 前端、FastAPI 后端、PostgreSQL 数据库、独立更新 Worker、Nginx 静态资源服务。依赖版本由各应用的锁文件固定。
 
-本仓库是开发统筹仓库，`apps/` 下通过 Git submodule 固定各独立仓库的提交。首次检出执行 `git submodule update --init --recursive`；业务提交分别在对应仓库进行，根仓库记录版本组合。
+本仓库通过 Git 子模块固定 `apps/` 下的平台组件和 `courses/` 下的课程版本。具备课程私有仓库读取权限的成员可执行 `git submodule update --init --recursive` 检出全部内容。只开发门户时，可执行 `git submodule update --init --recursive -- apps/`。更新一门课程时，先向课程仓库推送提交，再在本仓库更新对应的子模块指针。
 
 ## 仓库分工
 
@@ -53,7 +53,7 @@ npm run test:e2e                            # 独立数据库/端口，桌面与
 | `apps/courseware-api` | API、课程数据库、账号会话、检索、导入 Worker 与发布工具 |
 | `apps/courseware-skill` | 课程制作 skill、课程仓库标准、JSON Schema 与参考清单 |
 | `apps/courseware-demo` | 标准示范课程，验证新课程制作与门户接入流程 |
-| 每门课程仓库 | 本课程的 Web 页面、资源、源程序、测试和课程说明 |
+| `courses/<slug>/` | 十门流体力学课程，各自维护课件、资源和课程清单 |
 
 当前本地已接入 `courseware-demo` 和 `numerical-methods`。数值计算方法课程位于 Codeup：
 
@@ -61,7 +61,7 @@ npm run test:e2e                            # 独立数据库/端口，桌面与
 https://farfarfun-cn-hangzhou.devops.aliyuncs.com/codeup/interactive-courseware/numerical-methods.git
 ```
 
-入口仓库位于 GitHub，课程仓库位于 Codeup；发布程序通过各课程配置中的仓库地址获取内容，不要求它们使用同一个 Git 平台。
+十门流体力学课程的 GitHub 仓库位于 `interactive-courseware` 组织，仓库名与 `courses/` 下的目录名一致。门户按各课程登记的仓库地址和分支同步内容。
 
 ## 访问方式
 
