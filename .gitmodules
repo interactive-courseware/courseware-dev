@@ -14,3 +14,43 @@
 	path = apps/courseware-demo
 	url = https://github.com/interactive-courseware/courseware-demo.git
 	branch = main
+[submodule "courses/compressible-flow"]
+	path = courses/compressible-flow
+	url = ../compressible-flow.git
+	branch = main
+[submodule "courses/computational-fluid-dynamics"]
+	path = courses/computational-fluid-dynamics
+	url = ../computational-fluid-dynamics.git
+	branch = main
+[submodule "courses/experimental-fluid-mechanics"]
+	path = courses/experimental-fluid-mechanics
+	url = ../experimental-fluid-mechanics.git
+	branch = main
+[submodule "courses/fluid-mechanics"]
+	path = courses/fluid-mechanics
+	url = ../fluid-mechanics.git
+	branch = main
+[submodule "courses/free-surface-flow"]
+	path = courses/free-surface-flow
+	url = ../free-surface-flow.git
+	branch = main
+[submodule "courses/hydrodynamic-stability"]
+	path = courses/hydrodynamic-stability
+	url = ../hydrodynamic-stability.git
+	branch = main
+[submodule "courses/multiphase-flow"]
+	path = courses/multiphase-flow
+	url = ../multiphase-flow.git
+	branch = main
+[submodule "courses/theoretical-fluid-mechanics"]
+	path = courses/theoretical-fluid-mechanics
+	url = ../theoretical-fluid-mechanics.git
+	branch = main
+[submodule "courses/turbulence"]
+	path = courses/turbulence
+	url = ../turbulence.git
+	branch = main
+[submodule "courses/viscous-fluid-mechanics"]
+	path = courses/viscous-fluid-mechanics
+	url = ../viscous-fluid-mechanics.git
+	branch = main
