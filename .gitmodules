@@ -54,3 +54,15 @@
 	path = courses/viscous-fluid-mechanics
 	url = ../viscous-fluid-mechanics.git
 	branch = main
+[submodule "courses/mathematical-analysis"]
+	path = courses/mathematical-analysis
+	url = ../mathematical-analysis.git
+	branch = main
+[submodule "courses/advanced-algebra"]
+	path = courses/advanced-algebra
+	url = ../advanced-algebra.git
+	branch = main
+[submodule "courses/ordinary-differential-equations"]
+	path = courses/ordinary-differential-equations
+	url = ../ordinary-differential-equations.git
+	branch = main
