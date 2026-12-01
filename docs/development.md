@@ -27,8 +27,8 @@
 
 | 用途 | 地址 / 位置 |
 | --- | --- |
-| 开发门户 | `http://127.0.0.1:8814` |
-| 开发 API | `http://127.0.0.1:8008`，通过门户代理访问以保持同源 |
+| 开发门户 | `http://127.0.0.1:8817` |
+| 开发 API | `http://127.0.0.1:18817`，通过门户代理访问以保持同源 |
 | PostgreSQL | `127.0.0.1:55438`，独立 `.local/postgres` |
 | 开发库 / 后端测试库 | `courseware` / `courseware_test` |
 | 浏览器测试 | 前端 58174、API 58110，数据库 `courseware_e2e` |
@@ -38,7 +38,7 @@
 
 开发数据库仅监听回环地址，但使用 trust 认证，因此同机进程可访问该开发实例。不要放入生产数据或在共享服务器上直接使用这个开发配置。生产使用部署说明中的独立密码与 HTTPS。
 
-通过 frpc 访问时，将流量转发至 `127.0.0.1:8814`，前端继续代理 `/api/` 和 `/courses/`，不需要另外暴露 API 端口。在 `.local/settings.json` 中将 `CW_PUBLIC_ORIGIN` 改为浏览器实际访问的完整来源（协议、域名或 IP、非默认端口，不包含路径）。Vite 会从该配置放行对应主机，后端校验同一来源；修改后重启 `python3 scripts/dev.py start`。HTTPS 公网入口应将 `CW_SECURE_COOKIES` 设置为字符串 `"true"`，即使 frpc 到本机这一段使用 HTTP。公网纯 HTTP 入口需显式设置 `CW_ALLOW_INSECURE_HTTP="true"` 和 `CW_SECURE_COOKIES="false"`；默认不开放此例外，HTTPS 仍要求 Secure Cookie。HTTP 会明文传输密码和会话，来源校验与 CSRF 校验仍保留。切换入口后需在新地址重新登录。
+通过 frpc 访问时，将流量转发至 `127.0.0.1:8817`，前端继续代理 `/api/` 和 `/courses/`，不需要另外暴露 API 端口。在 `.local/settings.json` 中将 `CW_PUBLIC_ORIGIN` 改为浏览器实际访问的完整来源（协议、域名或 IP、非默认端口，不包含路径）。Vite 会从该配置放行对应主机，后端校验同一来源；修改后重启 `python3 scripts/dev.py start`。HTTPS 公网入口应将 `CW_SECURE_COOKIES` 设置为字符串 `"true"`，即使 frpc 到本机这一段使用 HTTP。公网纯 HTTP 入口需显式设置 `CW_ALLOW_INSECURE_HTTP="true"` 和 `CW_SECURE_COOKIES="false"`；默认不开放此例外，HTTPS 仍要求 Secure Cookie。HTTP 会明文传输密码和会话，来源校验与 CSRF 校验仍保留。切换入口后需在新地址重新登录。
 
 `.local/`、前端依赖/构建产物和 Python 虚拟环境均已忽略。`apps/` 由 Git submodule 固定版本，业务提交分别在子仓库进行，再更新根仓库指针。
 

@@ -30,9 +30,9 @@ fi
 case "$action" in
   start|run|restart)
     if [[ "$service" == backend ]]; then
-      exec "$cli" server "$action" --host "${COURSEWARE_BACKEND_HOST:-127.0.0.1}" --port "${COURSEWARE_BACKEND_PORT:-8008}"
+      exec "$cli" server "$action" --host "${COURSEWARE_BACKEND_HOST:-127.0.0.1}" --port "${COURSEWARE_BACKEND_PORT:-18817}"
     else
-      exec "$cli" server "$action" --host "${COURSEWARE_FRONTEND_HOST:-127.0.0.1}" --port "${COURSEWARE_FRONTEND_PORT:-8817}" --backend "http://${COURSEWARE_BACKEND_HOST:-127.0.0.1}:${COURSEWARE_BACKEND_PORT:-8008}"
+      exec "$cli" server "$action" --host "${COURSEWARE_FRONTEND_HOST:-127.0.0.1}" --port "${COURSEWARE_FRONTEND_PORT:-8817}" --backend "http://${COURSEWARE_BACKEND_HOST:-127.0.0.1}:${COURSEWARE_BACKEND_PORT:-18817}"
     fi ;;
   stop|status) exec "$cli" server "$action" ;;
   init)

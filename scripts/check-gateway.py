@@ -20,12 +20,10 @@ subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-da
                 "-out", str(work / "fullchain.pem")], check=True, capture_output=True)
 (work / "privkey.pem").chmod(0o600)
 config = (root / "deploy/nginx.conf").read_text()
-config = config.replace("listen 80;", "listen 127.0.0.1:58088;")
-config = config.replace("listen 443 ssl;", "listen 127.0.0.1:58443 ssl;")
-config = config.replace("https://$host$request_uri", "https://$host:58443$request_uri")
+config = config.replace("listen 8817 ssl;", "listen 127.0.0.1:58443 ssl;")
 config = config.replace("/etc/nginx/tls", str(work)).replace("/usr/share/nginx/html", str(root / "apps/courseware-web/dist"))
 config = config.replace("/srv/courseware/releases/", str(root / ".local/storage/releases") + "/")
-config = config.replace("http://api:8000", "http://127.0.0.1:58011")
+config = config.replace("http://api:18817", "http://127.0.0.1:58011")
 nginx = shutil.which("nginx")
 prefix = Path(nginx).resolve().parents[1]
 mime_candidates = [prefix / "conf/mime.types", Path("/opt/homebrew/etc/nginx/mime.types"), Path("/etc/nginx/mime.types")]

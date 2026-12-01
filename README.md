@@ -13,7 +13,7 @@ python3 scripts/dev.py setup
 python3 scripts/dev.py start
 ```
 
-打开 **http://127.0.0.1:8814**。`setup` 创建本项目独立的 PostgreSQL 实例（55438 端口）、数据库、随机管理员密码，并导入示范课程。不会使用或清空系统默认数据库。
+打开 **http://127.0.0.1:8817**。`setup` 创建本项目独立的 PostgreSQL 实例（55438 端口）、数据库、随机管理员密码，并导入示范课程。不会使用或清空系统默认数据库。
 
 本地账号信息保存在未跟踪的 `.local/admin.json`，可以通过 `python3 scripts/dev.py credentials` 查看。密码不内置在源码中；`setup` 再次执行不会重置已有账号密码。本地数据库使用仅监听回环地址的开发认证配置，不用于生产部署。
 

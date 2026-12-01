@@ -33,11 +33,11 @@ courseware-web server start
 
 后端依赖外部 PostgreSQL；命令不会自动安装数据库或清空已有数据。数据库迁移随 wheel 发布，离开源码目录也能初始化。后端 supervisor 同时管理 API 和 Worker，任一退出都会停止整组，防止同步进程失效却显示服务正常。
 
-新安装的默认入口为 `http://127.0.0.1:8817`，API 为 `127.0.0.1:8008`。开发 Vite 仍使用 8814。前端 CLI 运行构建后的静态文件，代理 `/api`、`/courses`、`/health`；课程文件授权仍由 API 完成。`/version.json` 返回实际运行的前端包版本。
+新安装的默认入口为 `http://127.0.0.1:8817`，API 为 `127.0.0.1:18817`。开发 Vite 使用相同的两端口。前端 CLI 运行构建后的静态文件，代理 `/api`、`/courses`、`/health`；课程文件授权仍由 API 完成。`/version.json` 返回实际运行的前端包版本。
 
 配置路径可由 `CW_CONFIG_FILE`、`CW_WEB_CONFIG_FILE` 或 CLI `--config` 覆盖。前端首次启动生成 `~/.farfarfun/courseware/frontend/config.json`；`--host`、`--port`、`--backend` 可覆盖监听和代理地址。后端 `CW_*` 环境变量优先于配置文件。日志和进程控制信息保存在配置文件旁，升级不会覆盖配置、课程文件或数据库。
 
-原有 frpc 入口保持 `http://8.130.133.114:18814`、本机前端 8814：设置前端配置 `port=8814`，后端 `CW_PUBLIC_ORIGIN` 为公网地址，并显式设置 `CW_ALLOW_INSECURE_HTTP=true`、`CW_SECURE_COOKIES=false`。HTTP 会明文传输会话；HTTPS 入口使用 Secure Cookie。本机私有 Git 凭据复用需显式开启 `CW_USE_LOCAL_GIT_CREDENTIALS=true`，服务器可改用只读凭据引用。
+frpc 的 Courseware TCP 映射使用 `localIP = "127.0.0.1"`、`localPort = 8817`、`remotePort = 8817`。在 `CW_PUBLIC_ORIGIN` 填写浏览器实际访问的前端来源（含端口）。使用公网 HTTP 时须显式设置 `CW_ALLOW_INSECURE_HTTP=true` 和 `CW_SECURE_COOKIES=false`。本机确需同时登录时，可在后端配置中设置 `CW_ALLOW_LOCAL_FRONTEND=true`，允许同一前端的回环入口。后端 API 仅监听回环地址。
 
 ## fundeploy
 
@@ -51,14 +51,9 @@ fundeploy service courseware status
 fundeploy service courseware stop
 ```
 
-该声明按顺序启动后端与前端，前端自动获得 API 地址。可用 `COURSEWARE_BACKEND_PORT`、`COURSEWARE_FRONTEND_PORT` 调整端口。已有 8814/frpc 环境使用：
+后端 API 和 Worker 先启动，前端通过 `http://127.0.0.1:18817` 代理后端。对外仅转发前端的 8817 端口。旧版 fundeploy 若显示 API 为 8008，请在调用时设置 `COURSEWARE_BACKEND_PORT=18817`，或使用本仓库的 `scripts/setup.sh start all`。
 
-```bash
-COURSEWARE_FRONTEND_PORT=8814 fundeploy service courseware start
-COURSEWARE_FRONTEND_PORT=8814 fundeploy service courseware status
-```
-
-fundeploy 的默认前端端口 8817 避开现有 funlesson 的 8814。原服务占用时不要强制释放它的端口。也可用根脚本 `scripts/setup.sh <action> <backend|frontend|all> [version]` 管理已安装包；`install-dev` 从源码构建真实包，`install-prod` 从制品库安装，`upgrade`/`rollback` 换包后需显式重启。固定版本回退必须同时考虑数据库迁移兼容性。
+也可用根脚本 `scripts/setup.sh <action> <backend|frontend|all> [version]` 管理已安装包；`install-dev` 从源码构建真实包，`install-prod` 从制品库安装，`upgrade`/`rollback` 换包后需显式重启。固定版本回退必须同时考虑数据库迁移兼容性。
 
 ## 备份与回退
 

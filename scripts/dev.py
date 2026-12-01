@@ -48,7 +48,7 @@ def setup():
     if not settings_path.exists():
         settings_path.write_text(json.dumps({
             "CW_DATABASE_URL": "postgresql+psycopg://courseware@127.0.0.1:55438/courseware",
-            "CW_SECRET_KEY": secrets.token_urlsafe(48), "CW_PUBLIC_ORIGIN": "http://127.0.0.1:8814",
+            "CW_SECRET_KEY": secrets.token_urlsafe(48), "CW_PUBLIC_ORIGIN": "http://127.0.0.1:8817",
             "CW_STORAGE_PATH": str(LOCAL / "storage"), "CW_SECURE_COOKIES": "false",
         }, indent=2) + "\n")
         settings_path.chmod(0o600)
@@ -66,7 +66,7 @@ def setup():
     run(["uv", "run", "courseware", "create-admin", saved["username"], "--if-not-exists"], API,
         env | {"CW_ADMIN_PASSWORD": saved["password"]})
     run(["uv", "run", "courseware", "import-local", "../courseware-demo", "--username", saved["username"], "--list"], API, env)
-    print("开发环境已准备。运行 python3 scripts/dev.py start，然后打开 http://127.0.0.1:8814")
+    print("开发环境已准备。运行 python3 scripts/dev.py start，然后打开 http://127.0.0.1:8817")
     print("本地管理员凭据保存在 .local/admin.json（仅本机可读，不提交 Git）。")
 
 
@@ -74,7 +74,7 @@ def start():
     database()
     env = environment()
     commands = [
-        (["uv", "run", "uvicorn", "courseware.main:app", "--host", "127.0.0.1", "--port", "8008"], API),
+        (["uv", "run", "uvicorn", "courseware.main:app", "--host", "127.0.0.1", "--port", "18817"], API),
         (["uv", "run", "courseware", "worker"], API),
         (["npm", "run", "dev"], WEB),
     ]

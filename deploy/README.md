@@ -1,6 +1,6 @@
 # 生产部署
 
-Docker Compose 负责 PostgreSQL、一次性迁移、API、Worker 与 Nginx 前端。只有 Nginx 的 80/443 端口对外开放；发布目录通过 API 授权后由 internal location 发送。
+Docker Compose 负责 PostgreSQL、一次性迁移、API、Worker 与 Nginx 前端。只有 Nginx 的 8817 HTTPS 端口对外开放；发布目录通过 API 授权后由 internal location 发送。
 
 ## 准备与启动
 
