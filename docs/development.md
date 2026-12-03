@@ -61,6 +61,27 @@ python3 scripts/env-run.py apps/courseware-api uv run courseware import-local ..
 
 `numerical-methods` 已按课程仓库提交的清单成功导入，平台不修改课程源仓库。旧 Python 服务无需迁移。
 
+### 从 Demo 创建课程
+
+以集成仓固定的 `apps/courseware-demo` 为起点，按 `apps/courseware-skill/SKILL.md` 在独立课程目录替换课程 slug、署名、封面、教学内容和下载资源。作者维护 `course.json`、`slides.json` 与课堂互动源文件，按照模板说明重新生成课件并检查文件引用。门户从清单读取目录和资源，不解析 README。计划课时只提供目录信息。
+
+在集成仓根目录执行以下命令，将 `/absolute/path/to/new-course` 换成新课程根目录。先在本地开发数据库导入，再用测试账号检查目录、详情、已发布课时、实验资源与下载。
+
+```bash
+python3 scripts/env-run.py apps/courseware-api uv run courseware validate /absolute/path/to/new-course
+python3 scripts/env-run.py apps/courseware-api uv run courseware import-local /absolute/path/to/new-course --username admin --list
+```
+
+正式接入前提交生成产物，管理员登记与清单一致的 slug、HTTPS 地址和分支，检查同步记录中的提交及校验结果，确认后上架。同步失败时保留当前版本，先根据任务结果修正课程源并重新同步。需要回退时从历史记录激活已验证的版本。
+
+### 技术评估与改进顺序
+
+| 优先级 | 现状与证据 | 建议及责任角色 |
+| --- | --- | --- |
+| 高 | 课程静态文件经过平台授权，但允许执行与门户同源的课程脚本。文件白名单限定发布范围，课程脚本仍处于门户来源的信任边界内。参见 [访问控制与隔离](architecture.md)。 | CTO 与后端优先评估独立课程来源及授权机制。在隔离落地前，课程来源维持受信任作者范围。 |
+| 中 | Skill 仓维护 Schema，API 随包固定支持的副本。静态校验覆盖发布清单和静态引用，运行时交互与动态资源仍依赖验证。参见 `courseware/contract.py`。 | 后端与 Web 测试在集成检查中对照 Schema 版本，并以复制出的新课程验证版本前缀访问与下载。 |
+| 中 | 同步记录固定 Git 提交，Worker 使用心跳恢复中断任务。发布事务切换当前版本，回退依赖版本目录完整。现有实现保留历史文件。参见 `courseware/worker.py` 和 `courseware/publishing.py`。 | 运维按 [部署说明](release.md) 对数据库和静态文件做同批备份恢复演练，观察版本存储容量。 |
+
 ## 验证命令与实际结果
 
 ```bash
@@ -72,7 +93,7 @@ cd apps/courseware-web
 npm run test:e2e
 ```
 
-本次完成：22 项后端测试通过，包含真实 Git 对象导出、拒绝未提交文件、凭据文件阻断、模拟导入失败和回退一致性；6 项浏览器测试通过，覆盖 1440×1000 桌面与 390×844 手机；登录和目录页通过 axe 的 WCAG 2 A/AA、2.1 AA 检查。已人工查看目录截图，页面无横向溢出，关键流程无未捕获的浏览器脚本异常。
+首版验证记录中，22 项后端测试通过，包含真实 Git 对象导出、拒绝未提交文件、凭据文件阻断、模拟导入失败和回退一致性；6 项浏览器测试通过，覆盖 1440×1000 桌面与 390×844 手机；登录和目录页通过 axe 的 WCAG 2 A/AA、2.1 AA 检查。已人工查看目录截图，页面无横向溢出，关键流程无未捕获的浏览器脚本异常。
 
 前端生产构建和 TypeScript 检查通过，Alembic 检查没有未生成的模型迁移。浏览器测试使用独立数据库并清空自己的测试数据，不清空开发库。测试客户端当前有上游 Starlette/httpx 弃用提示，不影响结果。
 
