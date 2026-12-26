@@ -36,6 +36,8 @@
 | 发布文件与临时区 | `.local/storage/releases`、`.local/storage/work` |
 | 浏览器截图 | `.local/screenshots/` |
 
+`scripts/dev.py` 固定使用工作区数据库，忽略环境中的 `CW_DATABASE_URL`。本地配置中的数据库地址与默认值不一致时会停止执行。后端测试单独使用 `courseware_test`。
+
 开发数据库仅监听回环地址，但使用 trust 认证，因此同机进程可访问该开发实例。不要放入生产数据或在共享服务器上直接使用这个开发配置。生产使用部署说明中的独立密码与 HTTPS。
 
 通过 frpc 访问时，将流量转发至 `127.0.0.1:8817`，前端继续代理 `/api/` 和 `/courses/`，不需要另外暴露 API 端口。在 `.local/settings.json` 中将 `CW_PUBLIC_ORIGIN` 改为浏览器实际访问的完整来源（协议、域名或 IP、非默认端口，不包含路径）。Vite 会从该配置放行对应主机，后端校验同一来源；修改后重启 `python3 scripts/dev.py start`。HTTPS 公网入口应将 `CW_SECURE_COOKIES` 设置为字符串 `"true"`，即使 frpc 到本机这一段使用 HTTP。公网纯 HTTP 入口需显式设置 `CW_ALLOW_INSECURE_HTTP="true"` 和 `CW_SECURE_COOKIES="false"`；默认不开放此例外，HTTPS 仍要求 Secure Cookie。HTTP 会明文传输密码和会话，来源校验与 CSRF 校验仍保留。切换入口后需在新地址重新登录。

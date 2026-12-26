@@ -14,7 +14,7 @@ if [[ "$service" == all ]]; then
     exec bash scripts/setup.sh "$action" backend "$version"
   fi
   case "$action" in
-    install-dev|install-prod|upgrade|start|restart|status)
+    install-dev|install-prod|upgrade|rollback|start|restart|status)
       bash scripts/setup.sh "$action" backend "$version"
       exec bash scripts/setup.sh "$action" frontend "$version" ;;
     *) echo '用法: scripts/setup.sh <install-dev|install-prod|upgrade|rollback|init|start|run|stop|restart|status> <backend|frontend|all> [version]'; exit 1 ;;

@@ -66,3 +66,7 @@
 	path = courses/ordinary-differential-equations
 	url = ../ordinary-differential-equations.git
 	branch = main
+[submodule "courses/numerical-methods"]
+	path = courses/numerical-methods
+	url = ../numerical-methods.git
+	branch = master
