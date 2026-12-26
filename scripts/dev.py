@@ -5,8 +5,10 @@ import os
 from pathlib import Path
 import secrets
 import shutil
+import signal
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
@@ -77,8 +79,8 @@ def setup():
 
 
 def start():
-    database()
     env = environment()
+    database()
     commands = [
         (["uv", "run", "uvicorn", "courseware.main:app", "--host", "127.0.0.1", "--port", "18817"], API),
         (["uv", "run", "courseware", "worker"], API),
@@ -87,24 +89,30 @@ def start():
     children = []
     try:
         for command, cwd in commands:
-            children.append(subprocess.Popen(command, cwd=cwd, env=env))
+            children.append(subprocess.Popen(command, cwd=cwd, env=env, process_group=0))
         print(f"Courseware: {env['CW_PUBLIC_ORIGIN']}  (Ctrl+C 停止应用；数据库保持运行)", flush=True)
-        while all(child.poll() is None for child in children):
-            try:
-                children[0].wait(timeout=1)
-            except subprocess.TimeoutExpired:
-                continue
+        while True:
+            for child in children:
+                code = child.poll()
+                if code is not None:
+                    print(f"{' '.join(child.args)} 意外退出（{code}）", file=sys.stderr)
+                    raise SystemExit(code if code > 0 else 1)
+            time.sleep(1)
     except KeyboardInterrupt:
         pass
     finally:
+        # uv and npm can leave their service running when only the launcher exits.
         for child in children:
-            if child.poll() is None:
-                child.terminate()
+            try:
+                os.killpg(child.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
         for child in children:
             try:
                 child.wait(timeout=5)
             except subprocess.TimeoutExpired:
-                child.kill()
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
 
 
 def main():
