@@ -55,11 +55,11 @@ npm run test:e2e                            # 独立数据库/端口，桌面与
 | `apps/courseware-demo` | 标准示范课程，验证新课程制作与门户接入流程 |
 | `courses/<slug>/` | 流体力学、数学与应用数学课程，各自维护课件、资源和课程清单 |
 
-当前本地已接入 `courseware-demo` 和 `numerical-methods`。数值计算方法课程位于 Codeup：
+## 课程自测
 
-```text
-https://farfarfun-cn-hangzhou.devops.aliyuncs.com/codeup/interactive-courseware/numerical-methods.git
-```
+检出课程后打开各仓库的 `web/index.html`，在“课后自测”中独立作答，按需展开提示与推导，或跳回相关课件。平台只统计正式发布的课时。
+
+[数值计算方法](courses/numerical-methods/web/index.html) 的自测讨论小残差能否保证解准确。工作区固定 [GitHub 仓库](https://github.com/interactive-courseware/numerical-methods) 的版本，部署时可另行登记 Codeup 课程源。
 
 十门流体力学课程的 GitHub 仓库位于 `interactive-courseware` 组织，仓库名与 `courses/` 下的目录名一致。门户按各课程登记的仓库地址和分支同步内容。
 
@@ -135,3 +135,7 @@ https://farfarfun-cn-hangzhou.devops.aliyuncs.com/codeup/interactive-courseware/
 4. 完成失败恢复、回退及部署验收，再按同一标准接入第二门课程。
 
 现有 `numerical-methods` 仓库的密码验证只作用于它自己的 Python 服务。迁入总网站后，应由总网站统一验证访问，并避免同时公开一个可绕过总网站的课程服务地址。
+
+## 关于 interactive-courseware
+
+[interactive-courseware](https://github.com/interactive-courseware) 维护交互式课程和教学平台。各课程仓库独立管理课件，本仓库固定配套版本并提供开发、测试与部署入口。
