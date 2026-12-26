@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".local"
 API = ROOT / "apps/courseware-api"
 WEB = ROOT / "apps/courseware-web"
+DEV_DATABASE_URL = "postgresql+psycopg://courseware@127.0.0.1:55438/courseware"
 
 
 def run(command, cwd=ROOT, env=None):
@@ -22,7 +23,12 @@ def environment():
     path = LOCAL / "settings.json"
     if not path.exists():
         raise SystemExit("请先运行 python3 scripts/dev.py setup")
-    return json.loads(path.read_text()) | os.environ
+    settings = json.loads(path.read_text())
+    if settings.get("CW_DATABASE_URL") != DEV_DATABASE_URL:
+        raise SystemExit("请将 .local/settings.json 中的 CW_DATABASE_URL 恢复为 " + DEV_DATABASE_URL)
+    # Pydantic reads environment keys case-insensitively.
+    env = {key: value for key, value in (settings | os.environ).items() if key.upper() != "CW_DATABASE_URL"}
+    return env | {"CW_DATABASE_URL": DEV_DATABASE_URL}
 
 
 def database():
@@ -47,16 +53,16 @@ def setup():
     settings_path = LOCAL / "settings.json"
     if not settings_path.exists():
         settings_path.write_text(json.dumps({
-            "CW_DATABASE_URL": "postgresql+psycopg://courseware@127.0.0.1:55438/courseware",
+            "CW_DATABASE_URL": DEV_DATABASE_URL,
             "CW_SECRET_KEY": secrets.token_urlsafe(48), "CW_PUBLIC_ORIGIN": "http://127.0.0.1:8817",
             "CW_STORAGE_PATH": str(LOCAL / "storage"), "CW_SECURE_COOKIES": "false",
         }, indent=2) + "\n")
         settings_path.chmod(0o600)
+    env = environment()
     (LOCAL / "storage/releases").mkdir(parents=True, exist_ok=True)
     database()
     run(["uv", "sync", "--frozen"], API)
     run(["npm", "ci"], WEB)
-    env = environment()
     run(["uv", "run", "alembic", "upgrade", "head"], API, env)
     credentials = LOCAL / "admin.json"
     if not credentials.exists():
