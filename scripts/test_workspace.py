@@ -1,5 +1,6 @@
 import json
 import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,3 +65,22 @@ class WorkspaceTests(unittest.TestCase):
                 killpg.reset_mock()
                 for child in children:
                     child.wait.assert_called_once()
+
+    def test_rollback_all(self):
+        script = Path(__file__).with_name("setup.sh")
+        for name in ("uv", "npm"):
+            tool = self.local / name
+            tool.write_text('#!/bin/sh\necho "$@"\nexit "${' + name + '_status:-0}"\n')
+            tool.chmod(0o700)
+        env = {"PATH": f"{self.local}:/usr/bin:/bin"}
+        command = ["bash", script, "rollback", "all"]
+        missing = subprocess.run(command, env=env, capture_output=True)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertFalse(missing.stdout)
+        command.append("0.1.0")
+        result = subprocess.check_output(command, env=env, text=True)
+        self.assertIn("courseware-api==0.1.0", result)
+        self.assertIn("@farfarfun/courseware-web@0.1.0", result)
+        failure = subprocess.run(command, env=env | {"uv_status": "7"}, capture_output=True)
+        self.assertEqual(failure.returncode, 7)
+        self.assertNotIn(b"courseware-web", failure.stdout)
